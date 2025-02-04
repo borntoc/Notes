@@ -6,7 +6,6 @@ Both Berkeley's CS 61A - "Structure and Interpretation of Computer Programs" (SI
 
 - Syntax vs. semantics: the structure and meaning of code.
 - Parsing and interpretation of expressions.
-- The role of grammar in defining programming languages.
 - Tokens, abstract syntax trees (ASTs), and their role in compilation.
 
 ---
