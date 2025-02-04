@@ -8,7 +8,8 @@ gramming languages might be ambiguous too.
 In computer science **Backus-Naur form** is a notation used to describe the syntax of programming languages. Consider the following BNF rules for simple arithmetic expressions built out of numbers and BINARY OPERATORS (operators, like `+, -, *, and /`) :
 
 ```math
-<expr> ::= <exprleft><binop><exprright> | <number>
+〈expr〉 ::= 〈exprleft 〉 〈binop〉 〈exprright 〉
+| 〈number〉
 ```
 
 ```math
