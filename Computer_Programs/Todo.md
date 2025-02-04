@@ -1,4 +1,4 @@
-Both Berkeley's CS 61A - "Structure and Interpretation of Computer Programs" (SICP) and Harvard's CS51 - "Abstraction and Design in Computation" are excellent courses that emphasize deep foundational concepts in computer science. Below is a list of **key topics** you can use to structure your mindset and build a strong understanding of the material:
+Both Berkeley's CS 61A - "Structure and Interpretation of Computer Programs" (SICP) and Harvard's CS51 - "Abstraction and Design in Computation" are excellent courses that emphasize deep foundational concepts in computer science. Below is a list of **key topics** you can follow to structure your mindset and build a strong understanding of the material:
 
 ---
 
