@@ -193,12 +193,20 @@ Parsers can be classified into two main types:
 <br>
 <br>
 
-### **Interpretation**
-
-Interpretation is the process of executing or evaluating the parsed expression.
+> **Interpretation** is the process of executing or evaluating the parsed expression. An interpreter reads and executes the source code line by line (or statement by statement). It is platform-specific, but the source code can run on any platform with a compatible interpreter.
 
 <br>
 
-### **Abstract Syntax Tree (AST)**
+> **Compilation** is the process of translating the entire source code into machine code (or another low-level language) before execution. The resulting machine code is executed directly by the hardware. The compiled machine code is specific to the target platform.
 
-An AST is a tree representation of the syntactic structure of the input. Instead of evaluating the expression directly during parsing, you can build an AST and then interpret it.
+<br>
+
+> **Just-in-time compilation** is a hybrid approach used by languages like Java, Javascript with V8... The source code is initially interpreted or compiled to an intermediate representation (e.g., bytecode). At runtime, a JIT compiler translates frequently executed parts of the code into machine code for faster execution.
+
+<br>
+<br>
+<br>
+
+# 2. The Environment Model of Evaluation
+
+###
