@@ -1,15 +1,19 @@
-# 1. Expressions and linguistics of programming languages
+# 1. Expressions and Linguistics of Programming Languages
 
-### Syntax
+Programming is an expressive activity where we communicate our intentions to a computer using a programming language. Just like natural languages, programming languages have their own structure and rules. These rules ensure that the computer can interpret our instructions correctly. In this note, we will explore the key concepts of syntax, semantics, lexical analysis, and parsing, which form the foundation of how programming languages are designed and understood.
 
-Programming is an expressive activity. We express our intentions to a computer using a language - a programming language. Programming language expressions, like the utterances of natural language, have syntactic structure as well.Without some care, pro-
-gramming languages might be ambiguous too.
+---
 
-In computer science **Backus-Naur form** is a notation used to describe the syntax of programming languages. Consider the following BNF rules for simple arithmetic expressions built out of numbers and BINARY OPERATORS (operators, like `+, -, *, and /`) :
+## Syntax
+
+Syntax refers to the set of rules that define the structure of valid expressions in a programming language. Without proper syntax, programming languages could become ambiguous, making it difficult for both humans and computers to interpret the intended meaning.
+
+### Backus-Naur Form (BNF)
+
+In computer science, **Backus-Naur Form (BNF)** is a notation used to describe the syntax of programming languages. It provides a formal way to define how expressions can be constructed. Consider the following BNF rules for simple arithmetic expressions:
 
 ```math
-〈expr〉::=〈exprleft〉〈binop〉〈exprright〉
-| 〈number〉
+〈expr〉 ::= 〈exprleft〉〈binop〉〈exprright〉 | 〈number〉
 ```
 
 ```math
@@ -20,14 +24,10 @@ In computer science **Backus-Naur form** is a notation used to describe the synt
 〈number〉 ::= 0 | 1 | 2 | 3 | · · ·
 ```
 
-> The notation `::=` should be read as
-> “can be composed from”, so that expressions of the class on the left of
-> the `::=` can be composed by putting together expressions of the classes
-> listed on the right of the `::=`, in the order indicated. The BNF notation allows separating
-> **alternative** right-hand sides with the vertical bar `|` as we have done
-> here.
+- The notation `::=` means "can be composed from," indicating that the expression on the left can be built using the components on the right.
+- The vertical bar `|` separates alternative ways to construct an expression.
 
-Using these rules, we can build two trees for the expression `3 + 4 * 5`.
+Using these rules, we can build expressions like `3 + 4 * 5`. However, this expression can be interpreted in two ways, leading to different results:
 
 1.
 
@@ -37,86 +37,60 @@ Using these rules, we can build two trees for the expression `3 + 4 * 5`.
 
 ![Tree2](assets/image-1.png)
 
-But in the case of programming languages, we don’t have the luxury of access to intonation or shared context to disambiguate expressions.
+To resolve such ambiguities, programming languages rely on conventions like **order of operations** and **associativity**.
 
-Instead, we rely on conventions and annotations to determine the structure of expressions. One key convention is the **ORDER OF OPERATIONS** which dictates the sequence in which operations are performed, or their **PRECEDENCE**. Higher precedence operators appear lower in the tree than lower precedence operators. By convention, we take the additive operators `(+ and -)` to have lower precedence than the multiplicative operators `(* and /)`. Thus, the expression
+### Order of Operations (Precedence)
 
-```math
-3 + 4 * 5
-```
+The **order of operations** determines the sequence in which operations are performed. Operators with higher precedence are evaluated before those with lower precedence. For example, multiplication (`*`) and division (`/`) have higher precedence than addition (`+`) and subtraction (`-`). Thus, the expression `3 + 4 * 5` is evaluated as `3 + (4 * 5) = 23`, not `(3 + 4) * 5 = 35`.
 
-has the structure shown in the second tree. For that reason, it expresses the value 23 and not 35.
+### Associativity
 
-Precedence is not sufficient to disambiguate, for instance, expressions with two binary operators of the same precedence. For instance,
+When an expression contains multiple operators of the same precedence, **associativity** determines the order of evaluation. There are two types:
 
-```math
-5 - 4 - 1
-```
+- **Left-associative operators**: Evaluated from left to right. For example, subtraction (`-`) is left-associative, so `5 - 4 - 1` is interpreted as `(5 - 4) - 1 = 0`.
+- **Right-associative operators**: Evaluated from right to left. For example, OCaml’s exponentiation operator (`**`) is right-associative, so `2. ** 2. ** 3.` is interpreted as `2. ** (2. ** 3.) = 256.0`.
 
-could be interpreted as
+### Parentheses
 
-```math
-(5 - 4) - 1 = 0
-```
+To override the default precedence and associativity rules, we can use **parentheses**. For example, `(3 + 4) * 5` ensures that the addition is performed first, resulting in `35`.
 
-or
+### Abstract Syntax vs. Concrete Syntax
 
-```math
-5 - (4 - 1) = 2
-```
+- **Abstract Syntax**: Represents expressions as structured objects, often depicted as trees. This is how the computer internally understands the expression.
+- **Concrete Syntax**: Represents expressions as linear text, which is how programmers write them. For example, `3 + 4 * 5` is the concrete syntax, while its abstract syntax is a tree structure.
 
-Here, we rely on the **ASSOCIATIVITY** of an operator.
+---
 
-- **Left-associative operators**: (e.g., subtraction) are evaluated from left to right: `(5 - 4) - 1 = 0`.
+## Semantics
 
-- **Right-associative operators**: (e.g. OCaml’s exponentiation operator `**`) are evaluated from right to left: `2. ** 2. ** 3.` is disambiguated as `2. ** (2. ** 3.)`. Its value is `256.0`, not `64.0`.
+While syntax defines how expressions are written, **semantics** defines what they mean—how they behave when executed. Semantics is the "what does it do?" part of a programming language.
 
-To override conventional rules we can use **PARENTHESES**.
-
-```math
-(3 + 4) * 5
-```
-
-The right way to think of expressions, then, is as hierarchically structured objects, which we have been depicting with trees as specified by BNF grammar rules. From a practical perspective, however, when programming, we are forced to notate these expressions in an unstructured linear form as a sequence of characters, in order to enter them into a computer. We use the term **ABSTRACT SYNTAX** for expressions viewed as structured objects, and **CONCRETE SYNTAX** viewed as
-unstructured linear text.
-
-<br>
-<br>
-
-### Semantics
-
-The **semantics of a programming language** refers to the **meaning** of the language—how programs written in that language behave when executed. It defines what happens when you run a program, including how expressions are evaluated, how statements are executed, and how the program interacts with its environment.
+### Formal vs. Informal Semantics
 
 There are two main ways to describe semantics:
 
-#### 1. **Formal Semantics**
+1. **Formal Semantics**: A mathematically precise description of a language's behavior. It is used for reasoning about programs, proving correctness, and designing compilers. Formal semantics can be further divided into:
 
-This is a mathematically precise way of defining the meaning of a programming language. It uses rules and logic to describe how programs execute. Formal semantics is often used for reasoning about programs, proving their correctness, or designing compilers and interpreters. There are several types of formal semantics:
+   - **Operational Semantics**: Describes how a program executes step-by-step.
+     - **Small-step semantics**: Shows every intermediate step of execution.
+     - **Large-step semantics**: Skips to the final result.
+   - **Denotational Semantics**: Maps programs to mathematical objects (e.g., functions or sets) that represent their meaning.
+   - **Axiomatic Semantics**: Uses logical rules (e.g., preconditions and postconditions) to describe program behavior.
 
-- **Operational Semantics**: Describes how a program executes step-by-step. It’s like a "simulation" of the program.
-  - **Small-step semantics**: Shows every tiny step of execution.
-  - **Large-step semantics**: Skips to the final result of execution.
-- **Denotational Semantics**: Maps programs to mathematical objects (like functions or sets) that represent their meaning. It focuses on **what** a program computes, not **how** it computes it.
-
-- **Axiomatic Semantics**: Uses logical rules (like preconditions and postconditions) to describe the behavior of programs. It’s often used for proving program correctness.
-
-#### 2. **Informal Semantics**
-
-This is a less precise, human-readable explanation of how a language works. It’s often found in documentation or tutorials. For example:
-
-- "The `if` statement checks a condition and executes a block of code if the condition is true."
-- "The `+` operator adds two numbers together."
+2. **Informal Semantics**: A human-readable explanation of how a language works. For example:
+   - "The `if` statement checks a condition and executes a block of code if the condition is true."
+   - "The `+` operator adds two numbers together."
 
 While informal semantics is easier to understand, it can sometimes be ambiguous or incomplete.
 
-#### Why is Semantics Important?
+### Why Semantics Matters
 
 - **Understanding Programs**: Semantics helps programmers predict how their code will behave.
-- **Language Design**: It ensures a programming language is well-defined and consistent.
-- **Compiler/Interpreter Development**: Semantics guides how programs are translated into machine code or executed.
-- **Program Verification**: Formal semantics allows mathematicians and computer scientists to prove that programs work correctly.
+- **Language Design**: Ensures a programming language is well-defined and consistent.
+- **Compiler/Interpreter Development**: Guides how programs are translated into machine code or executed.
+- **Program Verification**: Allows mathematicians and computer scientists to prove that programs work correctly.
 
-#### Example: Semantics of a Simple Expression
+### Example: Semantics of an Expression
 
 Consider the expression `2 + 3 * 4`:
 
@@ -125,25 +99,18 @@ Consider the expression `2 + 3 * 4`:
 
 ---
 
-In short, semantics is the **"what does it mean?"** part of a programming language, while syntax is the **"how do you write it?"** part. Together, they define how a language works.
+## Lexical Analysis
 
-<br>
-<br>
+Before a program can be parsed, it must first be broken down into meaningful units called **tokens**. This process is called **lexical analysis**, and the component responsible for it is called a **lexical analyzer** (or **lexer**).
 
-### Lexical analysis
-
-A **lexical analyser** (**lexer** or **tokenizer**) is a component of a compiler or interpreter that takes the raw source code as input and breaks it down into a sequence of **tokens**. Tokens are the smallest meaningful units of the language, such as keywords, identifiers, operators, and literals.
-
-> A **literal** is a notation in source code that represents a fixed value directly. It is a way to express a specific value of a type explicitly in the program. Literals are "as written" values and do not require computation or referencing variables. Examples of literals: `42, "Hello, World!", 0b1010, '\n'...`
-
-**What a Lexer Does**:
+### What a Lexer Does
 
 1. **Reads the source code** character by character.
 2. **Groups characters into tokens** based on predefined rules (e.g., numbers, symbols, keywords).
 3. **Ignores whitespace and comments** (unless they are significant in the language).
 4. **Outputs a stream of tokens** for the parser to use.
 
-**Example**:
+### Example
 
 For the input `3 + 5 * 2`, the lexer produces the following tokens:
 
@@ -151,18 +118,17 @@ For the input `3 + 5 * 2`, the lexer produces the following tokens:
 [NUMBER(3), PLUS(+), NUMBER(5), ASTERISK(*), NUMBER(2)]
 ```
 
-In short, the lexer transforms raw text into structured, meaningful tokens that the parser can process.
+### Literals
 
-<br>
-<br>
+A **literal** is a notation in source code that represents a fixed value directly. Examples include `42`, `"Hello, World!"`, and `0b1010`. Literals are "as written" values and do not require computation or referencing variables.
 
-### Parsing
+---
 
-Parsing is the process of analyzing a sequence of tokens (generated by the lexer) to determine its grammatical structure according to a given grammar. The output of parsing is typically an **Abstract Syntax Tree (AST)**, which represents the syntactic structure of the input.
+## Parsing
 
-<br>
+Once the lexer has generated tokens, the **parser** analyzes their sequence to determine the grammatical structure of the input. The output of parsing is typically an **Abstract Syntax Tree (AST)**, which represents the syntactic structure of the input.
 
-**Example in Go**:
+### Example
 
 Consider the expression `3 + 5 * 2`. The parser will:
 
@@ -176,10 +142,7 @@ Consider the expression `3 + 5 * 2`. The parser will:
        5   2
    ```
 
-<br>
-<br>
-
-**Types of Parsers:**
+### Types of Parsers
 
 Parsers can be classified into two main types:
 
@@ -190,18 +153,22 @@ Parsers can be classified into two main types:
    - Start from the leaves and work their way up to the root.
    - Example: Shift-Reduce Parsing.
 
-<br>
-<br>
+---
 
-> **Interpretation** is the process of executing or evaluating the parsed expression. An interpreter reads and executes the source code line by line (or statement by statement). It is platform-specific, but the source code can run on any platform with a compatible interpreter.
+## Interpretation vs. Compilation
 
-<br>
+After parsing, the program can be executed in one of two ways:
 
-> **Compilation** is the process of translating the entire source code into machine code (or another low-level language) before execution. The resulting machine code is executed directly by the hardware. The compiled machine code is specific to the target platform.
+1. **Interpretation**: The interpreter reads and executes the source code line by line. It is platform-specific, but the source code can run on any platform with a compatible interpreter.
+2. **Compilation**: The compiler translates the entire source code into machine code (or another low-level language) before execution. The resulting machine code is specific to the target platform.
 
-<br>
+### Just-in-Time Compilation (JIT)
 
-> **Just-in-time compilation** is a hybrid approach used by languages like Java, Javascript with V8... The source code is initially interpreted or compiled to an intermediate representation (e.g., bytecode). At runtime, a JIT compiler translates frequently executed parts of the code into machine code for faster execution.
+A hybrid approach used by languages like Java and JavaScript (with V8). The source code is initially interpreted or compiled to an intermediate representation (e.g., bytecode). At runtime, a JIT compiler translates frequently executed parts of the code into machine code for faster execution.
+
+---
+
+In summary, programming languages are built on a foundation of syntax, semantics, lexical analysis, and parsing. Understanding these concepts is essential for writing, analyzing, and executing programs effectively.
 
 <br>
 <br>
@@ -209,4 +176,146 @@ Parsers can be classified into two main types:
 
 # 2. The Environment Model of Evaluation
 
-###
+The **environment model of evaluation** is a framework for understanding how programming languages associate variables with values, manage scope, and execute functions. Unlike simpler models that treat variables as static entities, the environment model emphasizes the dynamic relationship between identifiers (e.g., variable names) and their values within nested **environments**. This model is foundational for explaining concepts like scoping, closures, and state management.
+
+---
+
+## Variables
+
+A **variable** is a symbolic name associated with a value stored in memory. In the environment model, variables are **bound** to values within specific **frames** (collections of bindings). For example:
+
+```python
+x = 10   # Binds the variable 'x' to the value 10 in the current frame
+y = x + 5  # Uses the value of 'x' to compute 'y'
+```
+
+Key properties of variables in the environment model:
+
+1. **Binding**: The association of a variable with a value.
+2. **Lookup**: When a variable is referenced, the runtime searches for its binding in the current environment and its ancestors.
+3. **Mutation**: Variables can be reassigned to new values (in mutable languages).
+
+---
+
+## Functions
+
+A **function** is a reusable block of code that performs a task. In the environment model:
+
+- When a function is **defined**, it retains a reference to its **creation environment**.
+- When a function is **called**, a new frame is created for its local variables, linked to its creation environment.
+
+### Example in Python:
+
+```python
+def adder(x):
+    def inner(y):
+        return x + y  # 'x' is captured from the outer environment
+    return inner
+
+add_five = adder(5)
+print(add_five(3))  # Output: 8
+```
+
+Here, the function `inner` "remembers" the value of `x` from the environment where it was created.
+
+---
+
+## Lexical vs. Dynamic Scoping
+
+Scoping determines how variables are resolved in nested contexts.
+
+### 1. **Lexical (Static) Scoping**
+
+- **Definition**: A variable’s scope is determined by its **location in the source code**.
+- **Closures**: Functions retain access to variables from their lexical (definition-time) environment, even after that environment has exited.
+
+#### Example of Closure:
+
+```javascript
+function makeCounter() {
+  let count = 0;
+  return function () {
+    count += 1; // 'count' is captured from the outer scope
+    return count;
+  };
+}
+
+const counter = makeCounter();
+console.log(counter()); // 1
+console.log(counter()); // 2
+```
+
+The inner function forms a **closure**, preserving access to `count`.
+
+### 2. **Dynamic Scoping**
+
+- **Definition**: A variable’s scope is determined by the **execution context** (call stack), not the code structure.
+- **Rarity**: Rarely used in modern languages (e.g., some Lisp dialects).
+
+#### Lexical vs. Dynamic Example:
+
+```python
+x = 10
+
+def show_x():
+    print(x)
+
+def caller():
+    x = 20
+    show_x()
+
+# Lexical scoping: prints 10 (uses 'x' from definition environment)
+# Dynamic scoping: prints 20 (uses 'x' from caller's environment)
+caller()
+```
+
+---
+
+## Environment: A Collection of Frames
+
+An **environment** is a sequence of **frames**, where each frame is a mapping of variable names to values.
+
+### Structure:
+
+1. **Global Frame**: The root environment containing built-in functions and global variables.
+2. **Local Frames**: Created during function calls, containing local variables and parameters.
+3. **Parent Links**: Each frame points to its parent (enclosing) environment, forming a chain.
+
+### Example Environment Chain:
+
+```
+Global Frame: {x: 10, func: <function>}
+│
+└─ Local Frame (func call): {y: 5}
+```
+
+### Key Rules:
+
+- **Variable Lookup**: Proceeds from the current frame up the chain to the global frame.
+- **Frame Lifespan**: Local frames are destroyed when their function exits, unless captured by a closure.
+
+---
+
+In summary, the environment model explains how programming languages manage state and scope through nested frames, closures, and scoping rules. This model is critical for understanding advanced behaviors like encapsulation, memory management, and functional programming patterns.
+
+<br>
+<br>
+<br>
+
+# 3. Abstraction and Modularity
+
+### Programming paradigms
+
+### Abstraction
+
+#### Procedural abstraction
+
+#### Data abstraction
+
+### Modularity
+
+#### Separation of concerns
+
+#### Encapsulation
+
+#### Interfaces
