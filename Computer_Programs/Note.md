@@ -567,26 +567,36 @@ Functions that take other functions as arguments or return functions as results.
        else:       # Recursive case
            return n * factorial(n - 1)
    ```
+   <br>
 
 ### **Recursive Data Structures**
 
-1. **Definition**:
+**Definition:** Data structures that can contain instances of themselves. They are defined in terms of a simpler version of themselves.
 
-   - Data structures that are defined in terms of themselves.
-   - Examples:
-     - **Linked Lists**: A node contains data and a reference to the next node.
-     - **Trees**: A node contains data and references to child nodes.
-     - **Graphs**: Nodes connected by edges, often traversed recursively.
+**Key Concepts:**
 
-2. **Example**:
-   - Binary Tree Node:
-     ```python
-     class TreeNode:
-         def __init__(self, value):
-             self.value = value
-             self.left = None
-             self.right = None
-     ```
+- **Base Case:** The simple, non-recursive case that stops the recursion. Essential to avoid infinite loops.
+- **Recursive Step:** The part of the definition that expresses the structure in terms of a smaller instance of itself.
+- **Self-Reference:** The data structure contains a pointer or reference to another instance of the same type.
+
+**Common Examples:**
+
+- **Linked Lists:** Each node contains data and a pointer to the next node (or null). Base case: null pointer.
+- **Trees:** Each node has data and pointers to child nodes (which are also trees). Base case: a node with no children (leaf).
+- **Graphs:** Can be defined recursively in terms of adjacent nodes and edges.
+- **Sets (sometimes):** A set can be defined as an element and a set of the remaining elements.
+- **Algebraic Data Types (ADTs):** e.g., a list can be defined as either empty or an element combined with another list.
+
+**Benefits:**
+
+- **Elegant solutions:** Can express complex structures and algorithms concisely.
+- **Natural representation:** Suitable for hierarchical data.
+
+**Considerations:**
+
+- **Complexity:** Recursive algorithms can have higher time and space complexity if not implemented carefully.
+- **Stack Overflow:** Deep recursion can lead to stack overflow errors.
+- **Alternative (Iterative):** Often, recursive solutions can be rewritten iteratively, sometimes with improved performance.
 
 <br>
 
@@ -614,6 +624,112 @@ Functions that take other functions as arguments or return functions as results.
 
 3. **Iterative Recursion**:
    - Converting recursive algorithms to iterative ones using loops and stacks to avoid stack overflow.
+
+### Tail recursion
+
+---
+
+**Definition:** A specific form of recursion where the recursive call is the _very last_ operation in the function. There are no further calculations or operations after the recursive call returns.
+
+**Key Feature:** Allows the compiler/interpreter to perform _tail call optimization (TCO)_.
+
+**Tail Call Optimization (TCO):** The compiler reuses the current function's stack frame for the recursive call, avoiding the creation of a new stack frame. This prevents stack overflow errors in deep recursion.
+
+> A stack frame is a chunk of memory allocated on the call stack when a function is called. It stores information related to that specific function execution, including:
+>
+> - **Local variables:** Variables declared within the function.
+> - **Parameters:** Values passed to the function.
+> - **Return address:** The location in the code to return to after the function completes.
+> - **Previous frame pointer:** A link to the calling function's stack frame (for navigating the stack).
+>
+> When a function calls another, a new stack frame is pushed onto the stack. When the >function finishes, its frame is popped off, and execution resumes at the return address >in the previous frame. This mechanism manages function calls and local variable scope.
+
+**Benefits:**
+
+- **Stack Overflow Prevention:** Eliminates the risk of stack overflow for arbitrarily deep tail-recursive calls.
+- **Performance Improvement (Potentially):** Can be faster than non-tail-recursive functions due to reduced stack operations.
+
+**Distinguishing Tail Recursion:**
+
+- **Tail-recursive:** `return recursive_function(modified_arguments);` (Nothing else happens after the call)
+- **Non-tail-recursive:** `return 1 + recursive_function(modified_arguments);` (Addition happens after the call)
+
+**Examples:**
+
+**C:**
+
+```c
+// Tail-recursive factorial
+int factorial_tail(int n, int accumulator) {
+  if (n == 0) {
+    return accumulator; // Base case
+  } else {
+    return factorial_tail(n - 1, n * accumulator); // Tail call
+  }
+}
+
+int factorial(int n) {
+  return factorial_tail(n, 1); // Initial call with accumulator = 1
+}
+
+// Non-tail-recursive factorial
+int factorial_non_tail(int n) {
+  if (n == 0) {
+    return 1; // Base case
+  } else {
+    return n * factorial_non_tail(n - 1); // Not a tail call
+  }
+}
+```
+
+**Python (Limited TCO support):**
+
+Python doesn't have guaranteed TCO in standard CPython. However, the concept is still relevant, and some optimizations might occur in certain implementations.
+
+```python
+# Tail-recursive factorial (Illustrative - Python doesn't guarantee TCO)
+def factorial_tail(n, accumulator):
+  if n == 0:
+    return accumulator
+  else:
+    return factorial_tail(n - 1, n * accumulator)
+
+def factorial(n):
+  return factorial_tail(n, 1)
+
+# Non-tail-recursive factorial
+def factorial_non_tail(n):
+    if n == 0:
+        return 1
+    else:
+        return n * factorial_non_tail(n-1)
+```
+
+**Go (No TCO):**
+
+Go does not support tail call optimization.
+
+```go
+// Tail-recursive factorial (Illustrative - Go doesn't have TCO)
+func factorialTail(n int, accumulator int) int {
+    if n == 0 {
+        return accumulator
+    }
+    return factorialTail(n-1, n*accumulator) // Not a tail call in Go
+}
+
+func factorial(n int) int {
+    return factorialTail(n, 1)
+}
+
+// Non-tail-recursive factorial
+func factorialNonTail(n int) int {
+    if n == 0 {
+        return 1
+    }
+    return n * factorialNonTail(n-1) // Not a tail call
+}
+```
 
 <br>
 
