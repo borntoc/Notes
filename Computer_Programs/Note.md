@@ -627,8 +627,6 @@ Functions that take other functions as arguments or return functions as results.
 
 ### Tail recursion
 
----
-
 **Definition:** A specific form of recursion where the recursive call is the _very last_ operation in the function. There are no further calculations or operations after the recursive call returns.
 
 **Key Feature:** Allows the compiler/interpreter to perform _tail call optimization (TCO)_.
