@@ -989,12 +989,12 @@ This section covers fundamental data structures, their properties, and common op
   - **Operations:** Insertion, Deletion, Search (average O(1) if hash function distributes keys well, worst-case O(n) if many collisions).
   - **Use Cases:** Fast key-value lookups, implementing dictionaries, caches.
 
-## **III. Data Structure Properties:**
+## Data Structure Properties:
 
 - **Persistent Data Structures:** When modified, they return a new version while preserving the old version. Immutable.
 - **Ephemeral Data Structures:** Changes are destructive; the previous version is lost. Mutable. Most common data structures are ephemeral.
 
-## **IV. Choosing a Data Structure:**
+## Choosing a Data Structure:
 
 The best data structure depends on the specific use case and the operations that need to be performed efficiently. Consider factors like:
 
