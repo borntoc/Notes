@@ -925,3 +925,82 @@ int main() {
 
 4. **Interchangeability**:
    - Many recursive algorithms can be converted to iterative ones using stacks or loops, and vice versa.
+
+<br>
+<br>
+<br>
+
+# 6. Data Structures
+
+This section covers fundamental data structures, their properties, and common operations.
+
+## Linear Data Structures:
+
+- **Lists (Arrays/Dynamic Arrays):**
+
+  - **Definition:** Ordered, sequential collections of elements. Can be contiguous in memory (arrays) or linked (linked lists - see below).
+  - **Implementations:** Arrays (fixed size, potentially requiring resizing), Dynamic Arrays (resizable, often doubling in size when full).
+  - **Operations:** Access (O(1) for arrays, O(n) worst-case for linked lists), Insertion/Deletion (O(n) average for arrays, O(1) for linked lists if location is known), Search (O(n)).
+  - **Use Cases:** Storing collections of items, implementing other data structures.
+
+- **Linked Lists:**
+
+  - **Definition:** Linear collection of nodes, each containing data and a pointer to the next node.
+  - **Types:** Singly linked (one pointer), Doubly linked (pointers to next and previous), Circular linked (last node points back to the first).
+  - **Implementations:** Using structs/classes with pointers.
+  - **Operations:** Insertion/Deletion (O(1) if location known), Search (O(n)), Traversal (O(n)).
+  - **Use Cases:** Implementing stacks, queues, representing sequences where insertions/deletions are frequent.
+
+- **Stacks (LIFO):**
+
+  - **Definition:** Last-In, First-Out data structure. Elements are added and removed from the same end (top).
+  - **Implementations:** Arrays, Linked Lists.
+  - **Operations:** Push (add), Pop (remove), Peek (view top element). All O(1).
+  - **Use Cases:** Function call stack, undo/redo mechanisms, expression evaluation.
+
+- **Queues (FIFO):**
+  - **Definition:** First-In, First-Out data structure. Elements are added at one end (rear) and removed from the other (front).
+  - **Implementations:** Arrays (with circular indexing), Linked Lists.
+  - **Operations:** Enqueue (add), Dequeue (remove), Peek (view front element). All O(1).
+  - **Use Cases:** Task scheduling, breadth-first search, managing requests.
+
+## Non-Linear Data Structures:
+
+- **Trees:**
+
+  - **Definition:** Hierarchical data structure with nodes and edges. A root node has zero or more children, each of which can also be a tree.
+  - **Types:** Binary Tree (at most two children per node), Binary Search Tree (ordered), Balanced Trees (AVL, Red-Black - maintain balance for efficient operations), Trie (prefix tree).
+  - **Traversal Algorithms:**
+    - **Depth-First Search (DFS):** Inorder, Preorder, Postorder (for binary trees). Explores as far as possible along each branch before backtracking.
+    - **Breadth-First Search (BFS):** Visits all nodes at the current level before moving to the next level. Uses a queue.
+  - **Operations:** Insertion, Deletion, Search (efficiency depends on tree type).
+  - **Use Cases:** Representing hierarchical data, searching, sorting (BST), prefix matching (Trie).
+
+- **Graphs:**
+
+  - **Definition:** Collection of nodes (vertices) and edges connecting them. Edges can be directed or undirected, weighted or unweighted.
+  - **Representations:** Adjacency Matrix, Adjacency List.
+  - **Traversal Algorithms:**
+    - **DFS:** Similar to tree DFS, can be implemented recursively or iteratively using a stack.
+    - **BFS:** Similar to tree BFS, uses a queue.
+  - **Use Cases:** Representing networks, relationships, maps, social connections.
+
+- **Hash Tables:**
+  - **Definition:** Data structure that uses a hash function to map keys to indices in an array (buckets).
+  - **Collision Handling:** Techniques to deal with multiple keys mapping to the same index (e.g., chaining, open addressing).
+  - **Operations:** Insertion, Deletion, Search (average O(1) if hash function distributes keys well, worst-case O(n) if many collisions).
+  - **Use Cases:** Fast key-value lookups, implementing dictionaries, caches.
+
+## **III. Data Structure Properties:**
+
+- **Persistent Data Structures:** When modified, they return a new version while preserving the old version. Immutable.
+- **Ephemeral Data Structures:** Changes are destructive; the previous version is lost. Mutable. Most common data structures are ephemeral.
+
+## **IV. Choosing a Data Structure:**
+
+The best data structure depends on the specific use case and the operations that need to be performed efficiently. Consider factors like:
+
+- **Frequency of different operations:** (e.g., search, insert, delete)
+- **Data volume:**
+- **Memory usage:**
+- **Complexity of implementation:**
