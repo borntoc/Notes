@@ -2,8 +2,6 @@
 
 Programming is an expressive activity where we communicate our intentions to a computer using a programming language. Just like natural languages, programming languages have their own structure and rules. These rules ensure that the computer can interpret our instructions correctly. In this note, we will explore the key concepts of syntax, semantics, lexical analysis, and parsing, which form the foundation of how programming languages are designed and understood.
 
----
-
 ## Syntax
 
 Syntax refers to the set of rules that define the structure of valid expressions in a programming language. Without proper syntax, programming languages could become ambiguous, making it difficult for both humans and computers to interpret the intended meaning.
@@ -59,8 +57,6 @@ To override the default precedence and associativity rules, we can use **parenth
 - **Abstract Syntax**: Represents expressions as structured objects, often depicted as trees. This is how the computer internally understands the expression.
 - **Concrete Syntax**: Represents expressions as linear text, which is how programmers write them. For example, `3 + 4 * 5` is the concrete syntax, while its abstract syntax is a tree structure.
 
----
-
 ## Semantics
 
 While syntax defines how expressions are written, **semantics** defines what they mean—how they behave when executed. Semantics is the "what does it do?" part of a programming language.
@@ -97,8 +93,6 @@ Consider the expression `2 + 3 * 4`:
 - **Syntax**: The structure of the expression (e.g., numbers, operators, and their arrangement).
 - **Semantics**: The meaning of the expression—how it evaluates to `14` (not `20`, because multiplication has higher precedence than addition).
 
----
-
 ## Lexical Analysis
 
 Before a program can be parsed, it must first be broken down into meaningful units called **tokens**. This process is called **lexical analysis**, and the component responsible for it is called a **lexical analyzer** (or **lexer**).
@@ -121,8 +115,6 @@ For the input `3 + 5 * 2`, the lexer produces the following tokens:
 ### Literals
 
 A **literal** is a notation in source code that represents a fixed value directly. Examples include `42`, `"Hello, World!"`, and `0b1010`. Literals are "as written" values and do not require computation or referencing variables.
-
----
 
 ## Parsing
 
@@ -153,8 +145,6 @@ Parsers can be classified into two main types:
    - Start from the leaves and work their way up to the root.
    - Example: Shift-Reduce Parsing.
 
----
-
 ## Interpretation vs. Compilation
 
 After parsing, the program can be executed in one of two ways:
@@ -166,8 +156,6 @@ After parsing, the program can be executed in one of two ways:
 
 A hybrid approach used by languages like Java and JavaScript (with V8). The source code is initially interpreted or compiled to an intermediate representation (e.g., bytecode). At runtime, a JIT compiler translates frequently executed parts of the code into machine code for faster execution.
 
----
-
 In summary, programming languages are built on a foundation of syntax, semantics, lexical analysis, and parsing. Understanding these concepts is essential for writing, analyzing, and executing programs effectively.
 
 <br>
@@ -177,8 +165,6 @@ In summary, programming languages are built on a foundation of syntax, semantics
 # 2. The Environment Model of Evaluation
 
 The **environment model of evaluation** is a framework for understanding how programming languages associate variables with values, manage scope, and execute functions. Unlike simpler models that treat variables as static entities, the environment model emphasizes the dynamic relationship between identifiers (e.g., variable names) and their values within nested **environments**. This model is foundational for explaining concepts like scoping, closures, and state management.
-
----
 
 ## Variables
 
@@ -194,8 +180,6 @@ Key properties of variables in the environment model:
 1. **Binding**: The association of a variable with a value.
 2. **Lookup**: When a variable is referenced, the runtime searches for its binding in the current environment and its ancestors.
 3. **Mutation**: Variables can be reassigned to new values (in mutable languages).
-
----
 
 ## Functions
 
@@ -217,8 +201,6 @@ print(add_five(3))  # Output: 8
 ```
 
 Here, the function `inner` "remembers" the value of `x` from the environment where it was created.
-
----
 
 ## Lexical vs. Dynamic Scoping
 
@@ -269,8 +251,6 @@ def caller():
 caller()
 ```
 
----
-
 ## Environment: A Collection of Frames
 
 An **environment** is a sequence of **frames**, where each frame is a mapping of variable names to values.
@@ -294,8 +274,6 @@ Global Frame: {x: 10, func: <function>}
 - **Variable Lookup**: Proceeds from the current frame up the chain to the global frame.
 - **Frame Lifespan**: Local frames are destroyed when their function exits, unless captured by a closure.
 
----
-
 In summary, the environment model explains how programming languages manage state and scope through nested frames, closures, and scoping rules. This model is critical for understanding advanced behaviors like encapsulation, memory management, and functional programming patterns.
 
 <br>
@@ -305,8 +283,6 @@ In summary, the environment model explains how programming languages manage stat
 # 3. Abstraction and Modularity
 
 Programming is not just about writing code—it’s about organizing complexity. **Abstraction** and **modularity** are two pillars of software design that help developers manage large systems, reduce redundancy, and create maintainable, scalable solutions. Let’s explore how these concepts shape the way we build software.
-
----
 
 ## Programming Paradigms
 
@@ -325,8 +301,6 @@ A **programming paradigm** is a fundamental style or approach to structuring cod
    - Specifies _what_ to achieve, not _how_ to achieve it (e.g., SQL, HTML).
 
 Paradigms guide how developers abstract and modularize code, but all share the goal of managing complexity.
-
----
 
 ## Abstraction
 
@@ -357,8 +331,6 @@ Paradigms guide how developers abstract and modularize code, but all share the g
   }
   ```
   Users interact with `push` and `pop` without knowing if the stack uses a list or array internally.
-
----
 
 ## Modularity
 
@@ -400,8 +372,6 @@ Paradigms guide how developers abstract and modularize code, but all share the g
   ```
   Any class implementing `PaymentGateway` must provide a `processPayment` method, but the implementation (e.g., PayPal, Stripe) can vary.
 
----
-
 ## The Synergy of Abstraction and Modularity
 
 Abstraction and modularity work together to create robust systems:
@@ -416,8 +386,6 @@ For example, a car’s accelerator pedal abstracts the complexity of the engine 
 - **Reusability**: Modules with clear interfaces can be reused across projects.
 - **Maintainability**: Changes to one module rarely affect others.
 - **Collaboration**: Teams can work on separate modules simultaneously.
-
----
 
 In summary, abstraction and modularity are the bedrock of modern software design. By mastering these concepts, developers can tame complexity, build adaptable systems, and write code that stands the test of time.
 
@@ -752,8 +720,6 @@ func factorialNonTail(n int) int {
        return result
    ```
 
----
-
 #### **What is a Loop?**
 
 A **loop** is a programming construct that repeats a block of code multiple times until a specified condition is met. Loops are used to automate repetitive tasks, making code more concise and efficient. Common types of loops include:
@@ -761,8 +727,6 @@ A **loop** is a programming construct that repeats a block of code multiple time
 - **`for` loops**: Iterate a fixed number of times.
 - **`while` loops**: Repeat as long as a condition is true.
 - **`do-while` loops**: Execute at least once, then repeat based on a condition.
-
----
 
 #### **How Loops Work**
 
@@ -787,8 +751,6 @@ A **loop** is a programming construct that repeats a block of code multiple time
 5. **Repeat**:
    - The process repeats until the condition becomes `false`.
 
----
-
 #### **How Loops are Stored in Memory**
 
 1. **Control Variables**:
@@ -801,8 +763,6 @@ A **loop** is a programming construct that repeats a block of code multiple time
 
 3. **Condition and Update Logic**:
    - The condition check and update logic are also part of the **code segment**.
-
----
 
 #### **How Loops are Entered and Removed from Memory**
 
@@ -822,8 +782,6 @@ A **loop** is a programming construct that repeats a block of code multiple time
    - When the condition becomes `false`, the program exits the loop.
    - Memory allocated for the control variable is freed (if it was a local variable on the stack) or remains allocated (if it was on the heap or is still in scope).
 
----
-
 #### **Memory Management in Loops**
 
 1. **Stack Memory**:
@@ -837,8 +795,6 @@ A **loop** is a programming construct that repeats a block of code multiple time
 
 3. **Code Segment**:
    - The loop's instructions are part of the program's compiled code and are not dynamically allocated or freed during execution.
-
----
 
 #### **Example in C**
 
