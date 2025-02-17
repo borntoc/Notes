@@ -268,11 +268,6 @@ def caller():
 caller()
 ```
 
-### Key Rules:
-
-- **Variable Lookup**: Proceeds from the current frame up the chain to the global frame.
-- **Frame Lifespan**: Local frames are destroyed when their function exits, unless captured by a closure.
-
 In summary, the environment model explains how programming languages manage state and scope through nested frames, closures, and scoping rules. This model is critical for understanding advanced behaviors like encapsulation, memory management, and functional programming patterns.
 
 <br>
@@ -1052,7 +1047,8 @@ This section covers fundamental data structures, their properties, and common op
 - **Trees:**
 
   - **Definition:** Hierarchical data structure with nodes and edges. A root node has zero or more children, each of which can also be a tree.
-  - **Types:** Binary Tree (at most two children per node), Binary Search Tree (ordered), Balanced Trees (AVL, Red-Black - maintain balance for efficient operations), Trie (prefix tree).
+  - **Types:** Binary Tree (at most two children per node), Binary Search Tree (ordered), Balanced Trees (AVL, Red-Black - maintain balance for efficient operations), Trie (prefix tree), B-Tree (multi-way tree for databases),
+    N-ary Tree (each node can have N children), Segment Tree (for range queries), Fenwick Tree (Binary Indexed Tree for cumulative frequency), etc.
   - **Traversal Algorithms:**
     - **Depth-First Search (DFS):** Inorder, Preorder, Postorder (for binary trees). Explores as far as possible along each branch before backtracking.
     - **Breadth-First Search (BFS):** Visits all nodes at the current level before moving to the next level. Uses a queue.
@@ -1083,11 +1079,7 @@ This section covers fundamental data structures, their properties, and common op
 
 The best data structure depends on the specific use case and the operations that need to be performed efficiently. Consider factors like:
 
-- **Frequency of different operations:** (e.g., search, insert, delete)
-- **Data volume:**
-- **Memory usage:**
-- **Complexity of implementation:**
-
-```
-
-```
+- **Frequency of different operations** (e.g., search, insert, delete)
+- **Data volume**
+- **Memory usage**
+- **Complexity of implementation**
