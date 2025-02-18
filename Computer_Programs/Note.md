@@ -52,6 +52,28 @@ When an expression contains multiple operators of the same precedence, **associa
 
 To override the default precedence and associativity rules, we can use **parentheses**. For example, `(3 + 4) * 5` ensures that the addition is performed first, resulting in `35`.
 
+<br/>
+
+| Precedence | Category       | Operators                          | Associativity    |
+|------------|----------------|------------------------------------|------------------|
+| 1 (Highest) | Postfix        | `() [] -> . ++ --`                | Left to right    |
+| 2          | Unary          | `+ - ! ~ ++ -- (type)* & sizeof`  | Right to left    |
+| 3          | Multiplicative | `* / %`                           | Left to right    |
+| 4          | Additive       | `+ -`                             | Left to right    |
+| 5          | Shift          | `<< >>`                           | Left to right    |
+| 6          | Relational     | `< <= > >=`                       | Left to right    |
+| 7          | Equality       | `== !=`                           | Left to right    |
+| 8          | Bitwise AND    | `&`                               | Left to right    |
+| 9          | Bitwise XOR    | `^`                               | Left to right    |
+| 10         | Bitwise OR     | `\|`                               | Left to right    |
+| 11         | Logical AND    | `&&`                              | Left to right    |
+| 12         | Logical OR     | `\|\|`                              | Left to right    |
+| 13         | Conditional    | `?:`                              | Right to left    |
+| 14 (Lowest)| Assignment     | `= += -= *= /= %= >>= <<= &= ^= \|=` | Right to left    |
+
+
+<br/>
+
 ### Abstract Syntax vs. Concrete Syntax
 
 - **Abstract Syntax**: Represents expressions as structured objects, often depicted as trees. This is how the computer internally understands the expression.
@@ -1083,3 +1105,5 @@ The best data structure depends on the specific use case and the operations that
 - **Data volume**
 - **Memory usage**
 - **Complexity of implementation**
+
+
