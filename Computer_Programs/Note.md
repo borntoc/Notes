@@ -283,25 +283,30 @@ In summary, the environment model explains how programming languages manage stat
 
 Programming is not just about writing code—it’s about organizing complexity. **Abstraction** and **modularity** are two pillars of software design that help developers manage large systems, reduce redundancy, and create maintainable, scalable solutions. Let’s explore how these concepts shape the way we build software.
 
-## Programming Paradigms
+We will concentrate on the following abstraction mechanisms listed with the programming paradigms they are associated with:
 
-A **programming paradigm** is a fundamental style or approach to structuring code. Different paradigms emphasize distinct principles for solving problems, and many modern languages support multiple paradigms. Key paradigms include:
+| Abstraction          | Programming Paradigm                      |
+| -------------------- | ----------------------------------------- |
+| Functions            | Functional Programming                    |
+| Algebraic Data Types | Structure-Driven Programming              |
+| Polymorphism         | Generic Programming                       |
+| Abstract Data Types  | Modular Programming                       |
+| Mutable State        | Imperative Programming                    |
+| Loops                | Procedural Programming                    |
+| Lazy Evaluation      | Programming with Infinite Data Structures |
+| Object Dispatch      | Object-Oriented Programming               |
+| Concurrency          | Concurrent Programming                    |
 
-1. **Procedural Programming**:
-   - Focuses on sequences of instructions (procedures or functions).
-   - Example: C, Pascal.
-2. **Object-Oriented Programming (OOP)**:
-   - Organizes code into objects that encapsulate data and behavior.
-   - Example: Java, Python.
-3. **Functional Programming (FP)**:
-   - Treats computation as the evaluation of mathematical functions, avoiding mutable state.
-   - Example: Haskell, Clojure.
-4. **Declarative Programming**:
-   - Specifies _what_ to achieve, not _how_ to achieve it (e.g., SQL, HTML).
-5. **Imperative Programming**:
-   - Specifies _how_ to achieve a task through detailed commands (e.g., assembly language).
+<br>
 
-Paradigms guide how developers abstract and modularize code, but all share the goal of managing complexity.
+> A **programming paradigm** is a fundamental style or approach to structuring code. Different paradigms emphasize distinct principles for solving problems, and many modern languages support multiple paradigms. Paradigms guide how developers abstract and modularize code, but all share the goal of managing complexity.
+
+> **Algebraic data types** are a key concept in functional programming, allowing developers to define complex data structures using simple building blocks. They are composed of two main constructs:
+>
+> - **Sum types**: Represent a choice between multiple alternatives (e.g., `enum` in Rust).
+> - **Product types**: Represents a combination of multiple types (e.g., `struct` in C).
+
+<br>
 
 ## Abstraction
 
@@ -421,11 +426,7 @@ select(pair, 1)  # 20
 
 #### Hierarchical Data
 
-The ability to create pairs whose elements are themselves pairs leads to a natural way to represent hierarchical data structures. For example, the following expression represents a hierarchical structure with three levels of pairs:
-
-```python
-pair = pair(1, pair(2, 3))
-```
+The ability to create pairs whose elements are themselves pairs leads to a natural way to represent hierarchical data structures.
 
 #### The Closure Property
 
@@ -453,44 +454,54 @@ For example, in a car, the driver interacts with the steering wheel, pedals, and
 
 ## Modularity
 
-**Modularity** is the practice of dividing a system into independent, interchangeable components (_modules_). Each module addresses a specific concern, making systems easier to develop, test, and maintain.
+Modularity is the practice of dividing a system into independent, interchangeable components (_modules_). Each module addresses a specific concern, making systems easier to develop, test, and maintain.
 
 ### Separation of Concerns
 
-- **Definition**: Breaking a program into distinct sections, where each section addresses a single responsibility.
-- **Example**:
-  - A web app might separate modules for authentication, database access, and UI rendering.
-  - In MVC architecture: Model (data), View (UI), Controller (logic).
+Breaking a program into distinct sections, where each section addresses a single responsibility.
+For example:
+
+- A web app might have separate modules for authentication, database access, and UI rendering.
+- A game might have modules for physics simulation, rendering, and input handling.
 
 ### Encapsulation
 
-- **Definition**: Bundling data and methods into a single unit (e.g., a class) and restricting direct access to internal state.
-- **Purpose**: Prevents unintended interference and ensures controlled interaction.
-- **Example**:
-  ```python
-  class BankAccount:
-      def __init__(self):
-          self.__balance = 0  # Private variable
-      def deposit(self, amount):
-          self.__balance += amount
-  ```
+Bundling data and methods into a single unit (e.g., a class) and restricting direct access to internal state.
+
+Take the following Python class as an example:
+
+```python
+class BankAccount:
+    def __init__(self):
+        self.__balance = 0  # Private variable
+    def deposit(self, amount):
+        self.__balance += amount
+```
 
 The `__balance` variable is inaccessible outside the class, ensuring modifications occur only via `deposit()`.
 
 ### Interfaces
 
-- **Definition**: A contract specifying how a module or class can be interacted with.
-- **Purpose**: Decouples _what_ a component does from _how_ it does it, enabling flexibility.
-- **Types**:
-  - **User Interfaces (UI)**: How users interact with software (e.g., buttons, menus).
-  - **Programming Interfaces (API)**: Rules for how code components communicate.
-- **Example**:
-  ```typescript
-  interface PaymentGateway {
-    processPayment(amount: number): boolean;
-  }
-  ```
-  Any class implementing `PaymentGateway` must provide a `processPayment` method, but the implementation (e.g., PayPal, Stripe) can vary.
+At its core, an interface refers to a point of interaction between different components of a system. It defines how different parts of software (or hardware) communicate, ensuring consistency and abstraction.
+
+For example, these are all examples of interfaces: UI, APIs, libraries and more.
+
+Similarly, there are interface constructs in programming languages. Those are **contracts specifying how a module or class can be interacted with**.
+Interfaces Decouple _what_ a component does from _how_ it does it, enabling flexibility.
+
+Consider the following code snippet:
+
+```typescript
+interface PaymentGateway {
+  processPayment(amount: number): boolean;
+}
+```
+
+Here, `PaymentGateway` defines a contract for processing payments, specifying that any implementing class must have a `processPayment` method that accepts an amount and returns a boolean.
+
+We will dive deeper into these concepts in the upcoming notes. Stay tuned!
+
+<br>
 
 ## The Synergy of Abstraction and Modularity
 
@@ -517,24 +528,22 @@ In summary, abstraction and modularity are the bedrock of modern software design
 
 ## **Mathematical Foundations of Functional Programming**
 
-1. **Lambda Calculus**:
+### Lambda Calculus
 
-   - A formal system for expressing computation using functions.
-   - Functions are defined using **λ-expressions** (e.g., `λx.x` represents the identity function).
-   - Computation is performed through **function application** (e.g., `(λx.x+1) 2` evaluates to `3`).
-   - Forms the theoretical basis for functional programming languages.
+A formal system developed by Alonzo Church in the 1930s to study computability and define functions. The idea is to represent functions as lambda expressions, which can be applied to arguments to produce results.
 
-2. **Category Theory**:
+### Category Theory
 
-   - Provides abstract structures to model functional programming concepts.
-   - Key constructs include:
-     - **Functors**: Structures that can be mapped over (e.g., lists, arrays).
-     - **Monads**: Encapsulate side effects (e.g., `IO` monad in Haskell) while maintaining purity.
-   - Helps formalize composition and abstraction in functional programming.
+- Provides abstract structures to model functional programming concepts.
+- Key constructs include:
+  - **Functors**: Structures that can be mapped over (e.g., lists, arrays).
+  - **Monads**: Encapsulate side effects (e.g., `IO` monad in Haskell) while maintaining purity.
+- Helps formalize composition and abstraction in functional programming.
 
-3. **Referential Transparency**:
-   - A property where an expression can be replaced with its value without changing the program's behavior.
-   - Enables **equational reasoning** and optimizations like memoization.
+### Referential Transparency
+
+- A property where an expression can be replaced with its value without changing the program's behavior.
+- Enables **equational reasoning** and optimizations like memoization.
 
 ## **First-Class Functions**
 
