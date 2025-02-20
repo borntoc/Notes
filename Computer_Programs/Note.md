@@ -187,8 +187,7 @@ A **function** is a reusable block of code that performs a task. In the environm
 
 - When a function is **defined**, it retains a reference to its **creation environment**.
 - When a function is **called**, a new frame is created for its local variables, linked to its creation environment.
-
-### Example in Python:
+- Functions **retain** access to variables from their lexical (definition-time) environment, even after that environment has exited. That being said, a function bundled with its lexical environment is known as a **closure**.
 
 ```python
 def adder(x):
@@ -202,14 +201,31 @@ print(add_five(3))  # Output: 8
 
 Here, the function `inner` "remembers" the value of `x` from the environment where it was created.
 
+## Environment: A Collection of Frames
+
+An **environment** is a sequence of **frames**, where each frame is a mapping of variable names to values.
+
+### Structure:
+
+1. **Global Frame**: The root environment containing built-in functions and global variables.
+2. **Local Frames**: Created during function calls, containing local variables and parameters.
+3. **Parent Links**: Each frame points to its parent (enclosing) environment, forming a chain.
+
+### Example Environment Chain:
+
+```
+Global Frame: {x: 10, func: <function>}
+│
+└─ Local Frame (func call): {y: 5}
+```
+
 ## Lexical vs. Dynamic Scoping
 
 Scoping determines how variables are resolved in nested contexts.
 
-### 1. **Lexical (Static) Scoping**
+### Lexical (Static) Scoping
 
-- **Definition**: A variable’s scope is determined by its **location in the source code**.
-- **Closures**: Functions retain access to variables from their lexical (definition-time) environment, even after that environment has exited.
+Lexical scoping dictates that a variable’s scope is determined by its **location in the source code**. Free variables (those not defined in the current function) are resolved by looking up the **enclosing scope** (lexical environment); That is they're looked up in the environment where the function was defined, not where it's called.
 
 #### Example of Closure:
 
@@ -229,12 +245,13 @@ console.log(counter()); // 2
 
 The inner function forms a **closure**, preserving access to `count`.
 
-### 2. **Dynamic Scoping**
+### Dynamic Scoping
 
-- **Definition**: A variable’s scope is determined by the **execution context** (call stack), not the code structure.
-- **Rarity**: Rarely used in modern languages (e.g., some Lisp dialects).
+Dynamic scoping resolves variables based on the **current execution context** (call stack). Free variables are looked up in the **calling environment** rather than the defining environment.
 
-#### Lexical vs. Dynamic Example:
+> **Call stack** is a data structure that stores information about the active subroutines of a computer program. It keeps track of the function calls and their local variables. When a function is called, a new frame is pushed onto the stack. When the function returns, its frame is popped off. _We defined a frame as a mapping of variable names to values above._
+
+#### Lexical vs. Dynamic scoping example:
 
 ```python
 x = 10
@@ -249,24 +266,6 @@ def caller():
 # Lexical scoping: prints 10 (uses 'x' from definition environment)
 # Dynamic scoping: prints 20 (uses 'x' from caller's environment)
 caller()
-```
-
-## Environment: A Collection of Frames
-
-An **environment** is a sequence of **frames**, where each frame is a mapping of variable names to values.
-
-### Structure:
-
-1. **Global Frame**: The root environment containing built-in functions and global variables.
-2. **Local Frames**: Created during function calls, containing local variables and parameters.
-3. **Parent Links**: Each frame points to its parent (enclosing) environment, forming a chain.
-
-### Example Environment Chain:
-
-```
-Global Frame: {x: 10, func: <function>}
-│
-└─ Local Frame (func call): {y: 5}
 ```
 
 ### Key Rules:
@@ -299,6 +298,8 @@ A **programming paradigm** is a fundamental style or approach to structuring cod
    - Example: Haskell, Clojure.
 4. **Declarative Programming**:
    - Specifies _what_ to achieve, not _how_ to achieve it (e.g., SQL, HTML).
+5. **Imperative Programming**:
+   - Specifies _how_ to achieve a task through detailed commands (e.g., assembly language).
 
 Paradigms guide how developers abstract and modularize code, but all share the goal of managing complexity.
 
@@ -306,17 +307,29 @@ Paradigms guide how developers abstract and modularize code, but all share the g
 
 **Abstraction** is the process of hiding implementation details while exposing essential features. It allows developers to focus on _what_ a component does rather than _how_ it does it.
 
-### Procedural Abstraction
+### Procedural / Functional Abstraction
 
-- **Definition**: Wrapping a sequence of operations into a reusable function.
-- **Purpose**: Simplifies code by giving a name to a complex process.
-- **Example**:
-  ```python
-  def calculate_tax(income):
-      # Complex tax logic hidden here
-      return tax_amount
-  ```
-  Users call `calculate_tax()` without needing to understand its internal calculations.
+> A **procedure** can accept arguments but does not return any values. A **function** can accept arguments and returns one or more values.
+
+Consider the following snippet:
+
+```python
+def calculate_tax(income):
+    # Complex tax logic hidden here
+    return tax_amount
+```
+
+We call `calculate_tax()` without needing to understand its internal calculations. We are not at that moment concerned with how the procedure computes its result, only with the fact that it computes the tax. The details of how the tax is calculated can be suppressed, to be considered at a later time. Wrapping a sequence of operations into a reusable function is the essence of _PROCEDURAL ABSTRACTION_.
+
+That being said, **procedures are**, in effect, **abstractions** that describe compound operations.
+
+Mathematicians long ago identified the abstraction of _SUMMATION OF A SERIES_ and therefore invented "**sigma notation**", for example
+
+```math
+\sum^b_{n=a} f(n) = f(a)+...+f(b)
+```
+
+to express this concept. The power of sigma notation is that it allows mathematicians to deal with the concept of summation itself rather than only with particular sums. Similarly, we would write a procedure(function) that expresses the concept of summation rather than computing particular sums.
 
 ### Data Abstraction
 
