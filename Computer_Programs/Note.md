@@ -333,17 +333,123 @@ to express this concept. The power of sigma notation is that it allows mathemati
 
 ### Data Abstraction
 
-- **Definition**: Hiding the internal representation of data while exposing safe operations.
-- **Purpose**: Protects data integrity and decouples code from implementation changes.
-- **Example**:
-  ```java
-  class Stack {
-      private List<Integer> elements;  // Hidden data
-      public void push(int item) { ... }
-      public int pop() { ... }
-  }
-  ```
-  Users interact with `push` and `pop` without knowing if the stack uses a list or array internally.
+**Data abstraction** is the process of hiding data complexity while exposing essential properties. It allows developers to interact with data through hiding the internal representation of data while exposing safe operations.
+
+For example, consider a `BankAccount` class:
+
+```python
+class BankAccount:
+    def __init__(self, balance):
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+
+    def withdraw(self, amount):
+        if self.balance >= amount:
+            self.balance -= amount
+        else:
+            raise ValueError("Insufficient funds")
+```
+
+Here, the `BankAccount` class abstracts the concept of a bank account, hiding the details of how the balance is stored and manipulated. Users interact with the account through well-defined methods (`deposit`, `withdraw`) rather than directly accessing the `balance` attribute.
+
+<br>
+
+### Hierarchical Data and the Closure Property
+
+#### Pairs
+
+To enable us to implement the concrete level of our data abstraction, programming languages provide a compound structure called a pair. Any way of bundling two values together into one can be considered a pair. In Python, we can use tuples to represent pairs:
+
+```python
+def make_pair(x, y):
+    return (x, y)
+```
+
+Another way of representing pairs is through the use of lists:
+
+```python
+def make_pair(x, y):
+    return [x, y]
+```
+
+The **list** structure can represent not only pairs but a sequence of elements of an arbitrary length. It bundles values together and supports operations for accessing and manipulating these values.
+
+The elements of a list can be accessed in two ways. The first way is via our familiar method of multiple assignment, which unpacks a list into its elements and binds each element to a different name.
+
+```python
+>>> pair = [10, 20]
+>>> pair
+[10, 20]
+>>> x, y = pair
+>>> x
+10
+>>> y
+20
+```
+
+A second method for accessing the elements in a list is by the element selection operator, also expressed using square brackets. Unlike a list literal, a square-brackets expression directly following another expression does not evaluate to a list value, but instead selects an element from the value of the preceding expression.
+
+```python
+>>> pair[0]
+10
+>>> pair[1]
+20
+```
+
+We don't actually need a list type to create pairs. Instead, we can implement two functions pair and select that fulfill this description just as well as a two-element list.
+
+```python
+def pair(x, y):
+    def get(index):
+        if index == 0:
+            return x
+        elif index == 1:
+            return y
+        else:
+            raise IndexError("Index out of range")
+    return get
+
+def select(p, i):
+      return p(i)
+
+pair = pair(10, 20)
+select(pair, 0)  # 10
+select(pair, 1)  # 20
+```
+
+#### Hierarchical Data
+
+The ability to create pairs whose elements are themselves pairs leads to a natural way to represent hierarchical data structures. For example, the following expression represents a hierarchical structure with three levels of pairs:
+
+```python
+pair = pair(1, pair(2, 3))
+```
+
+#### The Closure Property
+
+In general, data structures can be nested to any depth. For example, if we nest pairs, we can obtain pairs whose elements are pairs. This process can be continued indefinitely, however the resulted data structure is still a pair. This property is called the **closure property**.
+
+The closure property of a data structure refers to the idea that the result of an operation on elements of the data structure is itself an element of the same data structure. In other words, the data structure is "**closed**" under certain operations, meaning that applying those operations to elements of the structure does not produce results outside the structure.
+
+This concept originates from mathematics, particularly in algebra and set theory.
+
+In mathematics, a set is said to be **closed under an operation** if applying that operation to elements of the set always produces another element of the same set. For example:
+
+- The set of integers is **closed** **under** **addition** because the sum of any two integers is also an integer.
+
+- The set of real numbers is **closed under multiplication** because the product of any two real numbers is also a real number.
+
+<br>
+
+### Abstraction Barriers
+
+Abstraction barriers are the boundaries that separate higher-level concepts from lower-level details. They allow developers to work with complex systems by focusing on the essential aspects of each level without being overwhelmed by the underlying complexity. An abstraction barrier **violation** occurs whenever a part of the program that can use a higher level function instead uses a function in a lower level.
+
+For example, in a car, the driver interacts with the steering wheel, pedals, and gear shift, abstracting away the complexities of the engine, transmission, and suspension. The driver doesn't need to understand the internal workings of these components to operate the vehicle effectively. But, if the driver were to start manually adjusting the fuel mixture or ignition timing, they would be violating the abstraction barrier.
+
+<br>
 
 ## Modularity
 
@@ -368,7 +474,8 @@ to express this concept. The power of sigma notation is that it allows mathemati
       def deposit(self, amount):
           self.__balance += amount
   ```
-  The `__balance` variable is inaccessible outside the class, ensuring modifications occur only via `deposit()`.
+
+The `__balance` variable is inaccessible outside the class, ensuring modifications occur only via `deposit()`.
 
 ### Interfaces
 
@@ -971,3 +1078,7 @@ The best data structure depends on the specific use case and the operations that
 - **Data volume:**
 - **Memory usage:**
 - **Complexity of implementation:**
+
+```
+
+```
