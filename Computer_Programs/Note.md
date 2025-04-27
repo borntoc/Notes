@@ -1032,7 +1032,366 @@ int main() {
 
 # 6. Data Structures
 
-This section covers fundamental data structures, their properties, and common operations.
+## **Big-O, Big-Ω, Big-Θ: Mathematical Foundations & Relationships**  
+
+Understanding **asymptotic notations** (Big-O, Big-Ω, Big-Θ) is essential for mastering data structures because they provide a **mathematical framework** to analyze and compare efficiency. The three key notations are:
+
+1. **Big-O (O) – Upper Bound (Worst Case)**  
+2. **Big-Omega (Ω) – Lower Bound (Best Case)**  
+3. **Big-Theta (Θ) – Tight Bound (Average Case)**  
+
+Let’s break them down mathematically.
+
+### **1. Big-O Notation (O) – "Upper Bound"**  
+**Definition:**  
+A function \( f(n) \) is \( O(g(n)) \) if there exist positive constants \( c \) and \( n_0 \) such that:  
+
+\[
+0 \leq f(n) \leq c \cdot g(n) \quad \forall \ n \geq n_0
+\]  
+
+**Interpretation:**  
+- \( f(n) \) **does not grow faster** than \( g(n) \).  
+- Example: \( 3n^2 + 2n + 1 = O(n^2) \) because for \( n \geq 1 \), \( 3n^2 + 2n + 1 \leq 6n^2 \).  
+
+**Key Idea:**  
+- **Worst-case** performance.  
+- Example: Bubble Sort is \( O(n^2) \) because it **never** takes more than quadratic time.  
+
+---
+
+### **2. Big-Omega (Ω) – "Lower Bound"**  
+**Definition:**  
+A function \( f(n) \) is \( Ω(g(n)) \) if there exist positive constants \( c \) and \( n_0 \) such that:  
+
+\[
+0 \leq c \cdot g(n) \leq f(n) \quad \forall \ n \geq n_0
+\]  
+
+**Interpretation:**  
+- \( f(n) \) **grows at least as fast** as \( g(n) \).  
+- Example: \( 3n^2 + 2n + 1 = Ω(n^2) \) because for \( n \geq 0 \), \( 3n^2 \leq 3n^2 + 2n + 1 \).  
+
+**Key Idea:**  
+- **Best-case** performance.  
+- Example: Any comparison-based sorting algorithm is \( Ω(n \log n) \) because it **cannot** do better than \( n \log n \) in the best case.  
+
+---
+
+### **3. Big-Theta (Θ) – "Tight Bound"**  
+**Definition:**  
+A function \( f(n) \) is \( Θ(g(n)) \) if there exist positive constants \( c_1, c_2 \) and \( n_0 \) such that:  
+
+\[
+0 \leq c_1 \cdot g(n) \leq f(n) \leq c_2 \cdot g(n) \quad \forall \ n \geq n_0
+\]  
+
+**Interpretation:**  
+- \( f(n) \) **grows exactly like** \( g(n) \) (within constant factors).  
+- Example: \( 3n^2 + 2n + 1 = Θ(n^2) \) because it is both \( O(n^2) \) and \( Ω(n^2) \).  
+
+**Key Idea:**  
+- **Average-case** performance (when best and worst cases coincide).  
+- Example: Merge Sort is \( Θ(n \log n) \) because it **always** takes \( n \log n \) time.  
+
+<br></br>
+
+### **Summary Table**
+
+| Notation  | Meaning           | Analogy  | Example (`f(n) = 3n² + 2n + 1`) |
+|-----------|--------------------------------|----------|----------------------------------|
+| **O(g(n))**  | `f(n) ≤ c·g(n)` for all `n ≥ n₀`  | **Upper Bound** (Worst Case)  | `O(n²)`  |
+| **Ω(g(n))**  | `f(n) ≥ c·g(n)` for all `n ≥ n₀`  | **Lower Bound** (Best Case)  | `Ω(n²)`  |
+| **Θ(g(n))**  | `c₁·g(n) ≤ f(n) ≤ c₂·g(n)` for all `n ≥ n₀`  | **Tight Bound** (Exact Growth)  | `Θ(n²)`  |
+
+---
+
+### **Key Takeaways**  
+✅ **Big-O** = Worst-case upper bound ("algorithm takes **no more than** this").  
+✅ **Big-Ω** = Best-case lower bound ("algorithm takes **at least** this").  
+✅ **Big-Θ** = Tight bound ("algorithm **always** takes this time").  
+✅ **Θ(g(n))** implies both **O(g(n))** and **Ω(g(n))**, but not vice versa. 
+
+
+<br></br>
+## **Memory Allocation: The Ultimate Guide**  
+*(With Mind Map)*  
+
+Memory allocation is crucial for understanding **how data structures store and access data efficiently**.  Understanding memory allocation is like learning how a **warehouse** stores boxes (data). Some boxes are small and easy to access (stack), while others are large and need more management (heap). Let’s break it down step by step. 
+
+
+## **1. How Computers Store Data: The Basics**  
+Computers use **RAM (Random Access Memory)** to store data while programs run. Think of RAM as a giant shelf with numbered compartments (memory addresses).  
+
+### **Memory Layout of a Running Program**  
+Here’s how a program’s memory is organized:  
+
+```
+┌───────────────────────┐
+│       **Code**        │ ← Instructions (e.g., functions)
+├───────────────────────┤
+│      **Static Data**  │ ← Global variables (e.g., `int x = 5;`)
+├───────────────────────┤
+│       **Heap**        │ ← Dynamically allocated memory (grows ↑)
+│      (Free Store)     │   e.g., `malloc()` in C, `new` in C++
+├───────────────────────┤
+│       **Stack**       │ ← Function calls, local variables (grows ↓)
+└───────────────────────┘
+```
+
+When we say the **stack grows ↓ (downward)** and the **heap grows ↑ (upward)**, we’re describing how these memory regions expand in the **virtual address space** of a program. Here’s a detailed breakdown:
+
+---
+
+### **1. Visualizing Memory Growth Directions**
+In a typical process memory layout (on most systems like x86/x64), the stack and heap grow **toward each other**:
+```
+Higher Memory Addresses (e.g., 0xFFFFFFFF)
+┌───────────────────────┐
+│         ...           │
+├───────────────────────┤
+│         Heap          │ ← Grows **↑** (toward higher addresses)
+│          │            │
+│          ▼            │
+├───────────────────────┤
+│         ...           │
+├───────────────────────┤
+│         Stack         │ ← Grows **↓** (toward lower addresses)
+└───────────────────────┘
+Lower Memory Addresses (e.g., 0x00000000)
+```
+
+---
+
+### **2. Why Does the Stack Grow Downward?**
+#### **Historical & Practical Reasons:**
+1. **Efficient Use of Address Space**  
+   - By having the stack grow **down** and the heap grow **up**, the OS maximizes unused memory between them (called the **"hole"**).  
+   - Prevents early collisions between stack and heap.
+
+2. **Hardware Optimization**  
+   - Early CPUs (like Intel x86) designed the stack pointer (`ESP`/`RSP`) to **decrement** when pushing data (e.g., `PUSH` instruction).  
+   - This made stack operations (function calls, local variables) faster.
+
+3. **Security**  
+   - Growing the stack downward makes it harder for buffer overflows to corrupt heap data (though not foolproof).
+
+---
+
+### **3. How Stack Growth Works (Example)**
+#### **When a Function is Called:**
+1. The stack pointer (`RSP`) **decrements** (moves ↓) to allocate space for local variables.  
+2. Data is written to the new space.  
+3. On function exit, `RSP` **increments** (moves ↑) to free the space.
+
+```cpp
+void foo() {
+    int x = 10;  // Stack grows ↓ (RSP decreases)
+} // Stack shrinks ↑ (RSP increases)
+```
+
+#### **Assembly View (x86-64):**
+```asm
+foo:
+    sub rsp, 16   ; Allocate 16 bytes (stack grows ↓)
+    mov [rsp], 10 ; Store 'x' on the stack
+    add rsp, 16   ; Free space (stack shrinks ↑)
+    ret
+```
+
+---
+
+### **4. Heap Growth (Opposite Direction)**
+- The heap grows **↑** (toward higher addresses) as you allocate memory (e.g., `malloc`, `new`).  
+- The allocator keeps track of the **"break"** (top of the heap) via `brk`/`sbrk` syscalls (Linux) or virtual memory APIs (Windows).
+
+---
+
+### **5. Key Takeaways**
+| **Stack**                          | **Heap**                          |
+|------------------------------------|-----------------------------------|
+| Grows **↓** (lower addresses)      | Grows **↑** (higher addresses)    |
+| Managed by CPU (auto `RSP` moves)  | Managed by allocator (e.g., `malloc`) |
+| Fixed max size (risk: **overflow**) | Flexible size (risk: **fragmentation**) |
+
+---
+
+### **6. Why This Matters**
+- **Stack Overflow**: If the stack grows too far ↓, it crashes into the heap (or static data).  
+- **Heap Fragmentation**: The heap’s upward growth can leave "holes" of unused memory.  
+
+Now you know why programmers say:  
+*"The stack grows down, but your skills grow up!"* 🚀  
+
+**Experiment:** Run this C code to see stack/heap addresses:  
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    int stack_var; // Stack variable
+    int *heap_var = malloc(sizeof(int)); // Heap variable
+
+    printf("Stack address: %p (grows ↓)\n", &stack_var);
+    printf("Heap address:  %p (grows ↑)\n", heap_var);
+
+    free(heap_var);
+    return 0;
+}
+```
+
+## **2. Stack Memory: Fast & Automatic**  
+### **How It Works**  
+- Stores **local variables** and **function calls**.  
+- Memory is **automatically freed** when a function exits.  
+
+### **Example (C++)**  
+```cpp
+void foo() {
+    int x = 10; // Stored on the stack
+    cout << x;
+} // 'x' is automatically deleted here
+```
+
+**Why It’s Fast:**  
+- Memory is **contiguous** (no fragmentation).  
+- Allocation is just moving a pointer (`ESP` register in x86).  
+
+**⚠️ Stack Overflow**  
+If you use too much stack memory (e.g., infinite recursion), the program crashes.  
+
+---
+
+## **3. Heap Memory: Flexible & Manual**  
+### **How It Works**  
+- Stores **dynamically sized data** (e.g., arrays, objects).  
+- Must be **manually allocated/freed** (or managed by a garbage collector).  
+
+### **Example (C++)**  
+```cpp
+int* arr = new int[100]; // Allocate 100 integers on the heap
+delete[] arr; // Must free manually (memory leak if forgotten!)
+```
+
+**Why It’s Slower:**  
+- Requires **bookkeeping** (free lists, fragmentation).  
+- Allocators (like `malloc`) search for free blocks.  
+
+**💡 Garbage Collection (Java/Python)**  
+- Automatically frees unused heap memory.  
+- But can cause pauses (stop-the-world GC).  
+
+---
+
+## **4. Static vs. Dynamic Allocation**  
+| Feature        | **Static Allocation** | **Dynamic Allocation** |  
+|---------------|----------------------|----------------------|  
+| **Size**      | Fixed at compile time | Set at runtime |  
+| **Location**  | Data/BSS segment (globals) | Heap |  
+| **Speed**     | Fast (no runtime overhead) | Slower (allocator search) |  
+| **Lifetime**  | Entire program runtime | Until freed |  
+
+### **Example**  
+```cpp
+// Static allocation (global array, fixed size)
+int globalArray[100]; 
+
+// Dynamic allocation (heap, resizable)
+int* dynamicArray = new int[200];
+delete[] dynamicArray; // Must free!
+```
+
+---
+
+## **5. Memory Allocators (How `malloc` Works)**  
+When you request heap memory (e.g., `malloc(100)`), the OS:  
+1. Checks a **free list** (tracking available blocks).  
+2. Splits a block if needed (**buddy allocator**).  
+3. Returns a pointer to the memory.  
+
+**Fragmentation Problem:**  
+- **External fragmentation** → Free memory is scattered.  
+- **Internal fragmentation** → Wasted space inside blocks.  
+
+**Solution:** **Memory pools** (pre-allocate fixed-size chunks).  
+
+---
+
+## **6. Computer Architecture & Memory**  
+### **CPU Registers vs. RAM**  
+- **Registers** (e.g., `EAX`, `EBP`) = Fastest storage (inside CPU).  
+- **RAM** = Slower but much larger.  
+
+### **How Data Moves**  
+```
+CPU → Cache (L1/L2/L3) → RAM → Disk (SSD/HDD)
+```
+- **Stack memory** is often **cache-friendly** (contiguous access).  
+- **Heap memory** may cause **cache misses** (scattered).  
+
+---
+
+## **7. Mind Map: Never Forget Memory Allocation!**  
+```  
+                    **Memory Allocation**  
+                           │  
+       ┌───────────────────┼───────────────────┐  
+       ▼                   ▼                   ▼  
+ **Stack Memory**      **Heap Memory**     **Static Memory**  
+   │ (Fast, Auto)       │ (Flexible)        │ (Fixed)  
+   ├─ Local variables   ├─ `new/malloc`     ├─ Global variables  
+   ├─ Function calls    ├─ Must be freed    └─ Constants  
+   └─ Limited size      └─ Fragmentation risk  
+
+       ▼  
+ **Memory Layout**  
+   │  
+   ├─ **Code** (Instructions)  
+   ├─ **Data** (Initialized globals)  
+   ├─ **BSS** (Zero-initialized globals)  
+   ├─ **Heap** (Grows ↑)  
+   └─ **Stack** (Grows ↓)  
+
+       ▼  
+ **Allocators**  
+   │  
+   ├─ Free lists (track available blocks)  
+   ├─ Buddy system (power-of-two splits)  
+   └─ Slab allocator (fixed-size pools)  
+```
+
+
+## **🔥 Pro Tips to Never Forget**  
+1. **Stack = Speed, Heap = Flexibility**  
+   - Use stack for small, short-lived data.  
+   - Use heap for large/resizable data (e.g., arrays, objects).  
+
+2. **Fragmentation is the Silent Killer**  
+   - Heap fragmentation wastes memory over time.  
+   - Mitigate with:  
+     - **Memory pools** (pre-allocate chunks).  
+     - **Custom allocators** (e.g., slab allocator).  
+
+3. **Languages Handle Memory Differently**  
+   - C/C++: Manual (`malloc/free`, `new/delete`).  
+   - Java/Python: Garbage Collected (but beware GC pauses).  
+
+4. **Debugging Tools**  
+   - **Valgrind** (C/C++): Detects leaks/corruption.  
+   - **Heap profilers** (e.g., `pprof` for Go).  
+
+---
+
+### **🚀 Key Takeaway**  
+Memory allocation underpins **every data structure’s performance**. Mastery ensures:  
+✅ **Efficient code** (no leaks, minimal fragmentation).  
+✅ **Better system design** (choose stack/heap wisely).  
+✅ **Debugging prowess** (diagnose crashes/leaks fast). 
+
+<br></br>
+<br></br>
+
+_This section covers fundamental data structures, their properties, and common operations._
 
 ## Linear Data Structures:
 
