@@ -1,4 +1,16 @@
-# 1. Expressions and Linguistics of Programming Languages
+# Contents
+- [Expressions and Linguistics of Programming Languages](#expressions-and-linguistics-of-programming-languages)
+- [The Environment Model of Evaluation](#the-environment-model-of-evaluation)
+- [Abstraction and Modularity](#abstraction-and-modularity)
+- [Functional Programming - Theoretical Foundations](#functional-programming---theoretical-foundations)
+- [Recursion and Iteration](#recursion-and-iteration)
+- [Data Structures](#data-structures)
+
+<br></br>
+
+
+
+# Expressions and Linguistics of Programming Languages
 
 Programming is an expressive activity where we communicate our intentions to a computer using a programming language. Just like natural languages, programming languages have their own structure and rules. These rules ensure that the computer can interpret our instructions correctly. In this note, we will explore the key concepts of syntax, semantics, lexical analysis, and parsing, which form the foundation of how programming languages are designed and understood.
 
@@ -184,7 +196,7 @@ In summary, programming languages are built on a foundation of syntax, semantics
 <br>
 <br>
 
-# 2. The Environment Model of Evaluation
+# The Environment Model of Evaluation
 
 The **environment model of evaluation** is a framework for understanding how programming languages associate variables with values, manage scope, and execute functions. Unlike simpler models that treat variables as static entities, the environment model emphasizes the dynamic relationship between identifiers (e.g., variable names) and their values within nested **environments**. This model is foundational for explaining concepts like scoping, closures, and state management.
 
@@ -296,7 +308,7 @@ In summary, the environment model explains how programming languages manage stat
 <br>
 <br>
 
-# 3. Abstraction and Modularity
+# Abstraction and Modularity
 
 Programming is not just about writing code—it’s about organizing complexity. **Abstraction** and **modularity** are two pillars of software design that help developers manage large systems, reduce redundancy, and create maintainable, scalable solutions. Let’s explore how these concepts shape the way we build software.
 
@@ -541,7 +553,7 @@ In summary, abstraction and modularity are the bedrock of modern software design
 <br>
 <br>
 
-# 4. Functional Programming - Theoretical Foundations
+# Functional Programming - Theoretical Foundations
 
 ## **Mathematical Foundations of Functional Programming**
 
@@ -657,7 +669,7 @@ Functions that take other functions as arguments or return functions as results.
 <br>
 <br>
 
-# 5. Recursion and Iteration
+# Recursion and Iteration
 
 ## **Understanding Recursion as a Problem-Solving Tool**
 
@@ -1030,7 +1042,7 @@ int main() {
 <br>
 <br>
 
-# 6. Data Structures
+# Data Structures
 
 ## **Big-O, Big-Ω, Big-Θ: Mathematical Foundations & Relationships**  
 
@@ -1044,55 +1056,55 @@ Let’s break them down mathematically.
 
 ### **1. Big-O Notation (O) – "Upper Bound"**  
 **Definition:**  
-A function \( f(n) \) is \( O(g(n)) \) if there exist positive constants \( c \) and \( n_0 \) such that:  
+A function $f(n)$ is $O(g(n))$ if there exist positive constants $c$ and $n_0$ such that:  
 
-\[
-0 \leq f(n) \leq c \cdot g(n) \quad \forall \ n \geq n_0
-\]  
+$$
+0 \leq f(n) \leq c \cdot g(n) \quad \forall\ n \geq n_0
+$$  
 
 **Interpretation:**  
-- \( f(n) \) **does not grow faster** than \( g(n) \).  
-- Example: \( 3n^2 + 2n + 1 = O(n^2) \) because for \( n \geq 1 \), \( 3n^2 + 2n + 1 \leq 6n^2 \).  
+- $f(n)$ **does not grow faster** than $g(n)$.  
+- Example: $3n^2 + 2n + 1 = O(n^2)$ because for $n \geq 1$, $3n^2 + 2n + 1 \leq 6n^2$.  
 
 **Key Idea:**  
 - **Worst-case** performance.  
-- Example: Bubble Sort is \( O(n^2) \) because it **never** takes more than quadratic time.  
+- Example: Bubble Sort is $O(n^2)$ because it **never** takes more than quadratic time.  
 
 ---
 
 ### **2. Big-Omega (Ω) – "Lower Bound"**  
 **Definition:**  
-A function \( f(n) \) is \( Ω(g(n)) \) if there exist positive constants \( c \) and \( n_0 \) such that:  
+A function $f(n)$ is $\Omega(g(n))$ if there exist positive constants $c$ and $n_0$ such that:  
 
-\[
-0 \leq c \cdot g(n) \leq f(n) \quad \forall \ n \geq n_0
-\]  
+$$
+0 \leq c \cdot g(n) \leq f(n) \quad \forall\ n \geq n_0
+$$  
 
 **Interpretation:**  
-- \( f(n) \) **grows at least as fast** as \( g(n) \).  
-- Example: \( 3n^2 + 2n + 1 = Ω(n^2) \) because for \( n \geq 0 \), \( 3n^2 \leq 3n^2 + 2n + 1 \).  
+- $f(n)$ **grows at least as fast** as $g(n)$.  
+- Example: $3n^2 + 2n + 1 = \Omega(n^2)$ because for $n \geq 0$, $3n^2 \leq 3n^2 + 2n + 1$.  
 
 **Key Idea:**  
 - **Best-case** performance.  
-- Example: Any comparison-based sorting algorithm is \( Ω(n \log n) \) because it **cannot** do better than \( n \log n \) in the best case.  
+- Example: Any comparison-based sorting algorithm is $\Omega(n \log n)$ because it **cannot** do better than $n \log n$ in the best case.  
 
 ---
 
 ### **3. Big-Theta (Θ) – "Tight Bound"**  
 **Definition:**  
-A function \( f(n) \) is \( Θ(g(n)) \) if there exist positive constants \( c_1, c_2 \) and \( n_0 \) such that:  
+A function $f(n)$ is $\Theta(g(n))$ if there exist positive constants $c_1, c_2$ and $n_0$ such that:  
 
-\[
-0 \leq c_1 \cdot g(n) \leq f(n) \leq c_2 \cdot g(n) \quad \forall \ n \geq n_0
-\]  
+$$
+0 \leq c_1 \cdot g(n) \leq f(n) \leq c_2 \cdot g(n) \quad \forall\ n \geq n_0
+$$  
 
 **Interpretation:**  
-- \( f(n) \) **grows exactly like** \( g(n) \) (within constant factors).  
-- Example: \( 3n^2 + 2n + 1 = Θ(n^2) \) because it is both \( O(n^2) \) and \( Ω(n^2) \).  
+- $f(n)$ **grows exactly like** $g(n)$ (within constant factors).  
+- Example: $3n^2 + 2n + 1 = \Theta(n^2)$ because it is both $O(n^2)$ and $\Omega(n^2)$.  
 
 **Key Idea:**  
 - **Average-case** performance (when best and worst cases coincide).  
-- Example: Merge Sort is \( Θ(n \log n) \) because it **always** takes \( n \log n \) time.  
+- Example: Merge Sort is $\Theta(n \log n)$ because it **always** takes $n \log n$ time.  
 
 <br></br>
 
@@ -1127,16 +1139,42 @@ Computers use **RAM (Random Access Memory)** to store data while programs run. T
 Here’s how a program’s memory is organized:  
 
 ```
-┌───────────────────────┐
-│       **Code**        │ ← Instructions (e.g., functions)
-├───────────────────────┤
-│      **Static Data**  │ ← Global variables (e.g., `int x = 5;`)
-├───────────────────────┤
-│       **Heap**        │ ← Dynamically allocated memory (grows ↑)
-│      (Free Store)     │   e.g., `malloc()` in C, `new` in C++
-├───────────────────────┤
-│       **Stack**       │ ← Function calls, local variables (grows ↓)
-└───────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                              Memory Layout                                   │
+├───────────────────────────────┬──────────────────────────────────────────────┤
+│      High Addresses           │                                              │
+│    (e.g., 0xFFFFFFFF)         │                                              │
+├───────────────────────────────┘                                              │
+│   ┌───────────────────────────────┐                                          │
+│   │   Command-Line Args / Env Vars│ ← argv, argc, environment variables      │
+│   ├───────────────────────────────┤                                          │
+│   │           Stack               │ ← Function call frames, local variables  │
+│   │   • Grows downward (↓)        │   - Each function call: new stack frame  │
+│   │   • Stores:                   │   - Local variables, return addresses    │
+│   │     - Local variables         │   - Function parameters                  │
+│   │     - Return addresses        │   - Saved registers                      │
+│   │     - Function parameters     │   - Stack pointer (RSP/ESP)              │
+│   │   • Stack overflow if too big │                                          │
+│   ├───────────────────────────────┤                                          │
+│   │           Heap                │ ← Dynamically allocated memory           │
+│   │   • Grows upward (↑)          │   - malloc/new, free/delete              │
+│   │   • Stores:                   │   - Objects, dynamic arrays, buffers     │
+│   │     - Objects                 │   - Managed by allocator                 │
+│   │     - Dynamic arrays          │   - Fragmentation possible               │
+│   │     - Linked data structures  │                                          │
+│   ├───────────────────────────────┤                                          │
+│   │   Uninitialized Data (BSS)    │ ← Zero-initialized globals/statics       │
+│   │   • E.g., static int x;       │   - Allocated at program start           │
+│   ├───────────────────────────────┤                                          │
+│   │   Initialized Data (Data)     │ ← Initialized globals/statics            │
+│   │   • E.g., int y = 42;         │   - Allocated at program start           │
+│   ├───────────────────────────────┤                                          │
+│   │           Code                │ ← Program instructions (text segment)    │
+│   │   • Machine code              │   - Read-only                            │
+│   │   • Function definitions      │   - Shared between processes (sometimes) │
+│   └───────────────────────────────┘                                          │
+│        Low Addresses (e.g., 0x00000000)                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 When we say the **stack grows ↓ (downward)** and the **heap grows ↑ (upward)**, we’re describing how these memory regions expand in the **virtual address space** of a program. Here’s a detailed breakdown:
